@@ -2,7 +2,7 @@ import { Canvas } from "@react-three/fiber";
 import { useGLTF, OrbitControls } from "@react-three/drei";
 
 function Model({ url }) {
-  const { scene } = useGLTF(url);
+  const { scene } = useGLTF(url, true);
   return <primitive object={scene} scale={1.5} />;
 }
 

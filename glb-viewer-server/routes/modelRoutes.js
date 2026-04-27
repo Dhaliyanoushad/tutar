@@ -22,7 +22,11 @@ const upload = multer({ storage });
  */
 router.post("/upload", upload.single("model"), async (req, res) => {
   try {
-    const fileUrl = `http://localhost:5000/uploads/${req.file.filename}`;
+    if (!req.file) {
+      return res.status(400).json({ error: "No file uploaded" });
+    }
+
+    const fileUrl = req.file.path; // Cloudinary URL
 
     const newModel = await Model.create({
       name: req.body.name,

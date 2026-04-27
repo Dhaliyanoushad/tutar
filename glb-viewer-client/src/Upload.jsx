@@ -40,10 +40,13 @@ export default function Upload({ onUploadSuccess }) {
       <h2>Upload 3D Model</h2>
 
       <input
-        type="file"
-        accept=".glb"
-        onChange={(e) => setFile(e.target.files[0])}
-      />
+  type="file"
+  accept=".glb"
+  onChange={(e) => {
+    console.log("Selected file:", e.target.files[0]);
+    setFile(e.target.files[0]);
+  }}
+/>
       <br /><br />
 
       <input
