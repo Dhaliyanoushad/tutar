@@ -1,24 +1,27 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
 import Viewer from "./Viewer";
+import Upload from "./Upload";
 
 function App() {
   const [models, setModels] = useState([]);
 
-  useEffect(() => {
+  const fetchModels = () => {
     axios
       .get("http://localhost:5000/api/models")
-      .then((res) => {
-        setModels(res.data);
-      })
+      .then((res) => setModels(res.data))
       .catch((err) => console.error(err));
+  };
+
+  useEffect(() => {
+    fetchModels();
   }, []);
 
   return (
     <div>
       <h1>GLB Viewer</h1>
 
-      {models.length === 0 && <p>No models found</p>}
+      <Upload onUploadSuccess={fetchModels} />
 
       {models.map((model) => (
         <div key={model._id}>

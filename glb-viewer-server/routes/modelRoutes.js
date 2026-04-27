@@ -2,14 +2,16 @@ const express = require("express");
 const router = express.Router();
 const multer = require("multer");
 const Model = require("../models/Model");
+const { CloudinaryStorage } = require("multer-storage-cloudinary");
+const cloudinary = require("../config/cloudinary");
 
 // store locally for now
-const storage = multer.diskStorage({
-  destination: (req, file, cb) => {
-    cb(null, "uploads/");
-  },
-  filename: (req, file, cb) => {
-    cb(null, Date.now() + "-" + file.originalname);
+
+const storage = new CloudinaryStorage({
+  cloudinary: cloudinary,
+  params: {
+    folder: "glb-models",
+    resource_type: "raw" // IMPORTANT for .glb
   }
 });
 
